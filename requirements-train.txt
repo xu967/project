@@ -1,0 +1,7 @@
+# trainMM / 本工程 ultralytics 额外依赖（在已有 torch 基础上安装）
+opencv-python-headless>=4.8
+timm>=0.9
+einops>=0.7
+grad-cam>=1.4
+albumentations>=1.0.3
+pandas>=2.0

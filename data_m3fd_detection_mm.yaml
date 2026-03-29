@@ -1,0 +1,22 @@
+# M3FD_Detection（visible + infrared + labels）
+# 不设 path 时根目录为本 yaml 所在目录；数据在 M3FD_Detection/ 下
+# 需先运行 prepare_m3fd_mm_layout.py（trainMM 会自动调用）
+train: M3FD_Detection/images/train
+# 官方划分仅 train/test，无独立 val：用 test 做验证
+val: M3FD_Detection/images/test
+test: M3FD_Detection/images/test
+
+modality:
+  rgb: images
+  ir: images_ir
+
+modality_used: ["rgb", "ir"]
+
+nc: 6
+names:
+  0: People
+  1: Car
+  2: Bus
+  3: Lamp
+  4: Motorcycle
+  5: Truck

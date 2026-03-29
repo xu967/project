@@ -1,0 +1,21 @@
+# DroneVehicle 多模态 OBB（RGB+IR），标签为 9 列 YOLO OBB（见 backup_obb_dronevehicle/prepare_dronevehicle_yolo_obb.py）
+# 根目录为工程根；数据在 DroneVehicle_OBB/（与 HBB 的 DroneVehicle/ 分离）
+task: obb
+
+train: DroneVehicle_OBB/images/train
+val: DroneVehicle_OBB/images/val
+test: DroneVehicle_OBB/images/test
+
+modality:
+  rgb: images
+  ir: images_ir
+
+modality_used: ["rgb", "ir"]
+
+nc: 5
+names:
+  0: car
+  1: van
+  2: bus
+  3: truck
+  4: freight_car

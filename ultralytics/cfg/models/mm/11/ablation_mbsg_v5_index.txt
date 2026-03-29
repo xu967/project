@@ -1,0 +1,23 @@
+MBSG-CM V5 级联融合 — 消融实验 YAML 索引（与 yolo11n-mm-mbsg-cm-cascade-V5.yaml 对照）
+
+文件说明（均在 ultralytics/cfg/models/mm/11/）：
+
+1) yolo11n-mm-mbsg-cm-cascade-V5.yaml
+   完整版：P3/P4 = LFEM→NLFEM→FDFTM；P5 = LFEM→FDFTM（轻量）
+
+2) yolo11n-mm-mbsg-cm-cascade-V5-ablate-no-nlfem-p34.yaml
+   去掉 P3/P4 的 NLFEM：P3/P4 = LFEM→FDFTM；P5 不变
+
+3) yolo11n-mm-mbsg-cm-cascade-V5-ablate-no-lfem-p34.yaml
+   去掉 P3/P4 的 LFEM：P3/P4 = NLFEM→FDFTM；P5 仍为 LFEM→FDFTM
+
+4) yolo11n-mm-mbsg-cm-cascade-V5-ablate-p5-full-cascade.yaml
+   P5 改为与 P3/P4 相同的三段式：LFEM→NLFEM→FDFTM
+
+5) yolo11n-mm-mbsg-cm-cascade-V5-ablate-concat-baseline.yaml
+   无频域模块：各尺度仅 Concat(RGB,IR)+C3k2 压至 512 通道（极简基线）
+
+训练时替换 trainMM.py 中模型路径即可，例如：
+  model = YOLOMM(ROOT / "ultralytics/cfg/models/mm/11/yolo11n-mm-mbsg-cm-cascade-V5-ablate-no-nlfem-p34.yaml")
+
+融合辅助损失（loss_fusion_v2 等）对 concat-baseline 可能无对应正则项，可按需关闭或保留（多余项通常为 0）。

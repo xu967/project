@@ -1,0 +1,19 @@
+# DroneVehicle：RGB + 红外；不设 path 时根目录为本 yaml 所在目录（工程根），数据在 DroneVehicle/ 下
+# trainMM 启动时会调用 prepare_dronevehicle_yolo_layout 生成 images、images_ir、labels
+train: DroneVehicle/images/train
+val: DroneVehicle/images/val
+test: DroneVehicle/images/test
+
+modality:
+  rgb: images
+  ir: images_ir
+
+modality_used: ["rgb", "ir"]
+
+nc: 5
+names:
+  0: car
+  1: van
+  2: bus
+  3: truck
+  4: freight_car
